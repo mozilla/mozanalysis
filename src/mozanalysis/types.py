@@ -23,3 +23,7 @@ CompareBranchesOutput = dict[ComparativeOption, EstimatesByBranch]
 
 class IncompatibleAnalysisUnit(ValueError):
     pass
+
+
+class MissingGleanClientIdColumn(ValueError):
+    pass
