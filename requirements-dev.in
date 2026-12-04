@@ -4,11 +4,11 @@
 #
 #    update_deps
 #
-annotated-types==0.7.0
+annotated-types==0.8.0
     # via
     #   -c requirements.txt
     #   pydantic
-ast-serialize==0.5.0
+ast-serialize==0.13.0
     # via
     #   -c requirements.txt
     #   mypy
@@ -22,29 +22,29 @@ attrs==26.1.0
     #   referencing
 backports-tarfile==1.2.0
     # via jaraco-context
-build==1.5.0
+build==1.6.1
     # via
     #   mozanalysis
     #   pip-tools
-cachetools==7.1.4
+cachetools==7.2.1
     # via tox
-cattrs==26.1.0
+cattrs==26.2.1
     # via
     #   -c requirements.txt
     #   mozilla-metric-config-parser
-certifi==2026.6.17
+certifi==2026.7.22
     # via
     #   -c requirements.txt
     #   requests
-cffi==2.0.0
+cffi==2.1.1
     # via
     #   -c requirements.txt
     #   cryptography
-charset-normalizer==3.4.7
+charset-normalizer==3.5.2
     # via
     #   -c requirements.txt
     #   requests
-click==8.4.2
+click==8.5.0
     # via
     #   -c requirements.txt
     #   mozilla-metric-config-parser
@@ -55,15 +55,14 @@ contourpy==1.3.3
     # via
     #   -c requirements.txt
     #   matplotlib
-coverage[toml]==7.14.3
+coverage[toml]==7.16.2
     # via
     #   -c requirements.txt
     #   pytest-cov
-cryptography==49.0.0
+cryptography==50.0.2
     # via
     #   -c requirements.txt
     #   google-auth
-    #   pyopenssl
     #   secretstorage
 cycler==0.12.1
     # via
@@ -73,16 +72,16 @@ distlib==0.4.3
     # via virtualenv
 docutils==0.23
     # via readme-renderer
-faker==40.27.0
+faker==40.43.0
     # via
     #   -c requirements.txt
     #   polyfactory
-filelock==3.29.4
+filelock==4.2.0
     # via
     #   python-discovery
     #   tox
     #   virtualenv
-fonttools==4.63.0
+fonttools==4.67.0
     # via
     #   -c requirements.txt
     #   matplotlib
@@ -91,71 +90,72 @@ formulaic==1.2.2
     #   -c requirements.txt
     #   marginaleffects
     #   mozanalysis
+    #   statsmodels
 gitdb==4.0.12
     # via
     #   -c requirements.txt
     #   gitpython
-gitpython==3.1.50
+gitpython==3.2.1
     # via
     #   -c requirements.txt
     #   mozilla-metric-config-parser
-google-api-core[grpc]==2.31.0
+google-api-core[grpc]==2.42.0
     # via
     #   -c requirements.txt
     #   google-cloud-bigquery
     #   google-cloud-bigquery-storage
     #   google-cloud-core
-google-auth[pyopenssl]==2.55.1
+google-auth[pyopenssl]==2.62.0
     # via
     #   -c requirements.txt
     #   google-api-core
     #   google-cloud-bigquery
     #   google-cloud-bigquery-storage
     #   google-cloud-core
-google-cloud-bigquery==3.42.1
+google-cloud-bigquery==3.46.1
     # via
     #   -c requirements.txt
     #   mozanalysis
-google-cloud-bigquery-storage==2.39.0
+google-cloud-bigquery-storage==2.42.0
     # via
     #   -c requirements.txt
     #   mozanalysis
-google-cloud-core==2.6.0
+google-cloud-core==2.8.0
     # via
     #   -c requirements.txt
     #   google-cloud-bigquery
-google-crc32c==1.8.0
+google-crc32c==1.9.0
     # via
     #   -c requirements.txt
     #   google-resumable-media
-google-resumable-media==2.10.0
+google-resumable-media==2.11.0
     # via
     #   -c requirements.txt
     #   google-cloud-bigquery
-googleapis-common-protos==1.75.0
+googleapis-common-protos==1.75.5
     # via
     #   -c requirements.txt
     #   google-api-core
     #   grpcio-status
-grpcio==1.81.1
+grpcio==1.84.0
     # via
     #   -c requirements.txt
     #   google-api-core
     #   google-cloud-bigquery-storage
     #   grpcio-status
-grpcio-status==1.81.1
+grpcio-status==1.84.0
     # via
     #   -c requirements.txt
     #   google-api-core
 id==1.6.1
     # via twine
-idna==3.18
+idna==3.20
     # via
     #   -c requirements.txt
     #   requests
-importlib-metadata==9.0.0
+importlib-metadata==9.0.1
     # via keyring
-iniconfig==2.3.0
+iniconfig==2.3.1
     # via
     #   -c requirements.txt
     #   pytest
@@ -167,7 +167,7 @@ jaraco-classes==3.4.0
     # via keyring
 jaraco-context==6.1.2
     # via keyring
-jaraco-functools==4.5.0
+jaraco-functools==4.6.0
     # via keyring
 jeepney==0.9.0
     # via
@@ -188,11 +188,11 @@ jsonschema-specifications==2025.9.1
     #   jsonschema
 keyring==25.7.0
     # via twine
-kiwisolver==1.5.0
+kiwisolver==1.5.1
     # via
     #   -c requirements.txt
     #   matplotlib
-librt==0.12.0
+librt==0.16.0
     # via
     #   -c requirements.txt
     #   mypy
@@ -202,18 +202,18 @@ marginaleffects==0.1.4
     #   mozanalysis
 markdown-it-py==4.2.0
     # via rich
-markupsafe==3.0.3
+markupsafe==3.0.4
     # via
     #   -c requirements.txt
     #   jinja2
-matplotlib==3.11.0
+matplotlib==3.11.2
     # via
     #   -c requirements.txt
     #   mozanalysis
     #   plotnine
 mdurl==0.1.2
     # via markdown-it-py
-mizani==0.14.4
+mizani==0.14.6
     # via
     #   -c requirements.txt
     #   plotnine
@@ -221,19 +221,19 @@ mock==5.2.0
     # via
     #   -c requirements.txt
     #   mozanalysis
-more-itertools==11.1.0
+more-itertools==11.2.1
     # via
     #   jaraco-classes
     #   jaraco-functools
-mozilla-metric-config-parser==2026.6.1
+mozilla-metric-config-parser==2026.10.1
     # via
     #   -c requirements.txt
     #   mozanalysis
-mozilla-nimbus-schemas==3003.1.0
+mozilla-nimbus-schemas==3005.2.0
     # via
     #   -c requirements.txt
     #   mozilla-metric-config-parser
-mypy==2.1.0
+mypy==2.4.0
     # via
     #   -c requirements.txt
     #   mozanalysis
@@ -241,12 +241,12 @@ mypy-extensions==1.1.0
     # via
     #   -c requirements.txt
     #   mypy
-narwhals==2.22.1
+narwhals==2.27.1
     # via
     #   -c requirements.txt
     #   formulaic
     #   marginaleffects
-nh3==0.3.6
+nh3==0.3.7
     # via readme-renderer
 numpy==2.4.6
     # via
@@ -269,23 +269,29 @@ numpy-typing-compat==20251206.2.4
     # via
     #   -c requirements.txt
     #   optype
+opentelemetry-api==1.45.1
+    # via
+    #   -c requirements.txt
+    #   google-api-core
 optype[numpy]==0.17.1
     # via
     #   -c requirements.txt
     #   scipy-stubs
-packaging==26.2
+packaging==26.3
     # via
     #   -c requirements.txt
     #   build
     #   google-cloud-bigquery
     #   matplotlib
+    #   patsy
     #   pyproject-api
     #   pytest
     #   statsmodels
     #   tox
     #   twine
+    #   virtualenv
     #   wheel
-pandas==3.0.3
+pandas==3.0.6
     # via
     #   -c requirements.txt
     #   formulaic
@@ -293,7 +299,7 @@ pandas==3.0.3
     #   mozanalysis
     #   plotnine
     #   statsmodels
-pandas-stubs==3.0.3.260530
+pandas-stubs==3.0.5.260914
     # via
     #   -c requirements.txt
     #   mozanalysis
@@ -301,23 +307,22 @@ pathspec==1.1.1
     # via
     #   -c requirements.txt
     #   mypy
-patsy==1.0.2
+patsy==1.0.3
     # via
     #   -c requirements.txt
     #   marginaleffects
     #   statsmodels
-pillow==12.2.0
+pillow==12.3.0
     # via
     #   -c requirements.txt
     #   matplotlib
-pip-tools==7.5.3
+pip-tools==7.6.2
     # via mozanalysis
-platformdirs==4.10.0
+platformdirs==4.13.0
     # via
-    #   python-discovery
     #   tox
     #   virtualenv
-plotnine==0.15.7
+plotnine==0.15.8
     # via
     #   -c requirements.txt
     #   marginaleffects
@@ -339,12 +344,12 @@ polyfactory==2.22.5
     # via
     #   -c requirements.txt
     #   mozilla-nimbus-schemas
-proto-plus==1.28.0
+proto-plus==1.29.0
     # via
     #   -c requirements.txt
     #   google-api-core
     #   google-cloud-bigquery-storage
-protobuf==7.35.1
+protobuf==7.36.2
     # via
     #   -c requirements.txt
     #   google-api-core
@@ -352,12 +357,12 @@ protobuf==7.35.1
     #   googleapis-common-protos
     #   grpcio-status
     #   proto-plus
-pyarrow==24.0.0
+pyarrow==26.0.0
     # via
     #   -c requirements.txt
     #   marginaleffects
     #   mozanalysis
-pyasn1==0.6.3
+pyasn1==0.6.4
     # via
     #   -c requirements.txt
     #   pyasn1-modules
@@ -365,36 +370,32 @@ pyasn1-modules==0.4.2
     # via
     #   -c requirements.txt
     #   google-auth
-pycparser==3.0
+pycparser==3.11
     # via
     #   -c requirements.txt
     #   cffi
-pydantic==2.13.4
+pydantic==2.14.1
     # via
     #   -c requirements.txt
     #   marginaleffects
     #   mozilla-nimbus-schemas
-pydantic-core==2.46.4
+pydantic-core==2.50.1
     # via
     #   -c requirements.txt
     #   pydantic
-pygments==2.20.0
+pygments==2.21.0
     # via
     #   -c requirements.txt
     #   pytest
     #   readme-renderer
     #   rich
-pyopenssl==26.3.0
-    # via
-    #   -c requirements.txt
-    #   google-auth
-pyparsing==3.3.2
+pyparsing==3.3.3
     # via
     #   -c requirements.txt
     #   matplotlib
-pyproject-api==1.10.1
+pyproject-api==1.11.6
     # via tox
-pyproject-hooks==1.2.0
+pyproject-hooks==1.3.3
     # via
     #   build
     #   pip-tools
@@ -423,15 +424,15 @@ python-dateutil==2.9.0.post0
     #   google-cloud-bigquery
     #   matplotlib
     #   pandas
-python-discovery==1.4.2
+python-discovery==1.6.2
     # via
     #   tox
     #   virtualenv
-pytz==2026.2
+pytz==2026.5
     # via
     #   -c requirements.txt
     #   mozilla-metric-config-parser
-readme-renderer==45.0
+readme-renderer==46.0
     # via twine
 referencing==0.37.0
     # via
@@ -452,12 +453,12 @@ rfc3986==2.0.0
     # via twine
 rich==15.0.0
     # via twine
-rpds-py==2026.6.3
+rpds-py==2026.9.1
     # via
     #   -c requirements.txt
     #   jsonschema
     #   referencing
-ruff==0.15.20
+ruff==0.17.0
     # via
     #   -c requirements.txt
     #   mozanalysis
@@ -488,7 +489,7 @@ smmap==5.0.3
     # via
     #   -c requirements.txt
     #   gitdb
-statsmodels==0.14.6
+statsmodels==0.15.0
     # via
     #   -c requirements.txt
     #   mozanalysis
@@ -499,11 +500,11 @@ toml==0.10.2
     #   mozilla-metric-config-parser
 tomli-w==1.2.0
     # via tox
-tox==4.56.1
+tox==4.65.5
     # via mozanalysis
-twine==6.2.0
+twine==7.0.0
     # via mozanalysis
-typing-extensions==4.15.0
+typing-extensions==4.16.0
     # via
     #   -c requirements.txt
     #   cattrs
@@ -511,32 +512,33 @@ typing-extensions==4.15.0
     #   grpcio
     #   mozilla-nimbus-schemas
     #   mypy
+    #   opentelemetry-api
     #   optype
     #   polyfactory
     #   pydantic
     #   pydantic-core
-    #   pyopenssl
     #   referencing
+    #   tox
     #   typing-inspection
-typing-inspection==0.4.2
+typing-inspection==0.4.4
     # via
     #   -c requirements.txt
     #   pydantic
-urllib3==2.7.0
+urllib3==2.8.0
     # via
     #   -c requirements.txt
     #   id
     #   requests
     #   twine
-virtualenv==21.5.1
+virtualenv==21.14.7
     # via tox
-wheel==0.47.0
+wheel==0.48.0
     # via pip-tools
-wrapt==2.2.2
+wrapt==2.5.1
     # via
     #   -c requirements.txt
     #   formulaic
-zipp==4.1.0
+zipp==4.1.1
     # via importlib-metadata
 
 # The following packages are considered to be unsafe in a requirements file:
