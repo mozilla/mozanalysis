@@ -133,8 +133,19 @@ string.</p></li>
 which is an (experiment_slug:str -&gt; struct) map, where the
 struct contains a <code class="docutils literal notranslate"><span class="pre">branch</span></code> field, which is the branch as a
 string.</p></li>
-<li><p>’events_stream’: There is an <code class="docutils literal notranslate"><span class="pre">experiment</span></code> within a JSON
-column <code class="docutils literal notranslate"><span class="pre">event_extra</span></code>. <code class="docutils literal notranslate"><span class="pre">branch</span></code> is in the same column.</p></li>
+<li><p>’events_stream’: There is a top-level <code class="docutils literal notranslate"><span class="pre">experiments</span></code> column of
+BigQuery <code class="docutils literal notranslate"><span class="pre">JSON</span></code> type, which is an (experiment_slug:str -&gt;
+struct) map with a <code class="docutils literal notranslate"><span class="pre">branch</span></code> field. This is the client-level
+experiments map carried on every row of <code class="docutils literal notranslate"><span class="pre">*.events_stream</span></code>
+tables; unlike ‘nimbus_events’ it attributes metric events on
+the enrollment day.</p></li>
+<li><p>’nimbus_events’: There is an <code class="docutils literal notranslate"><span class="pre">experiment</span></code> within a JSON
+column <code class="docutils literal notranslate"><span class="pre">event_extra</span></code>. <code class="docutils literal notranslate"><span class="pre">branch</span></code> is in the same column.
+Note that <code class="docutils literal notranslate"><span class="pre">event_extra</span></code> only carries the experiment/branch
+on nimbus event rows (enrollment/exposure/etc.), so this type
+cannot attribute non-nimbus metric events on the enrollment
+day. Prefer ‘events_stream’ when the table exposes a
+client-level <code class="docutils literal notranslate"><span class="pre">experiments</span></code> column.</p></li>
 <li><p>None: There is no <code class="docutils literal notranslate"><span class="pre">experiments</span></code> column, so skip the
 sanity checks that rely on it. We’ll also be unable to
 filter out pre-enrollment data from day 0 in the

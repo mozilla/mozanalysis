@@ -146,8 +146,19 @@
 <span class="sd">              which is an (experiment_slug:str -&gt; struct) map, where the</span>
 <span class="sd">              struct contains a ``branch`` field, which is the branch as a</span>
 <span class="sd">              string.</span>
-<span class="sd">            * 'events_stream': There is an ``experiment`` within a JSON</span>
+<span class="sd">            * 'events_stream': There is a top-level ``experiments`` column of</span>
+<span class="sd">              BigQuery ``JSON`` type, which is an (experiment_slug:str -&gt;</span>
+<span class="sd">              struct) map with a ``branch`` field. This is the client-level</span>
+<span class="sd">              experiments map carried on every row of ``*.events_stream``</span>
+<span class="sd">              tables; unlike 'nimbus_events' it attributes metric events on</span>
+<span class="sd">              the enrollment day.</span>
+<span class="sd">            * 'nimbus_events': There is an ``experiment`` within a JSON</span>
 <span class="sd">              column ``event_extra``. ``branch`` is in the same column.</span>
+<span class="sd">              Note that ``event_extra`` only carries the experiment/branch</span>
+<span class="sd">              on nimbus event rows (enrollment/exposure/etc.), so this type</span>
+<span class="sd">              cannot attribute non-nimbus metric events on the enrollment</span>
+<span class="sd">              day. Prefer 'events_stream' when the table exposes a</span>
+<span class="sd">              client-level ``experiments`` column.</span>
 <span class="sd">            * None: There is no ``experiments`` column, so skip the</span>
 <span class="sd">              sanity checks that rely on it. We'll also be unable to</span>
 <span class="sd">              filter out pre-enrollment data from day 0 in the</span>
@@ -201,7 +212,14 @@
     <span class="n">glean_client_id_column</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
     <span class="n">legacy_client_id_column</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 
-    <span class="n">EXPERIMENT_COLUMN_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"simple"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">,</span> <span class="s2">"glean"</span><span class="p">,</span> <span class="s2">"events_stream"</span><span class="p">)</span>
+    <span class="n">EXPERIMENT_COLUMN_TYPES</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"simple"</span><span class="p">,</span>
+        <span class="s2">"native"</span><span class="p">,</span>
+        <span class="s2">"glean"</span><span class="p">,</span>
+        <span class="s2">"events_stream"</span><span class="p">,</span>
+        <span class="s2">"nimbus_events"</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="nd">@experiments_column_type</span><span class="o">.</span><span class="n">validator</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_experiments_column_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
@@ -265,7 +283,7 @@
 <span class="s2">                    ).branch IS NOT NULL</span>
 <span class="s2">                )"""</span>
 
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"events_stream"</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"nimbus_events"</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">"""AND (</span>
 <span class="s2">                    ds.</span><span class="si">{submission_date}</span><span class="s2"> != e.enrollment_date</span>
 <span class="s2">                    OR IF(</span>
@@ -274,6 +292,14 @@
 <span class="s2">                        NULL</span>
 <span class="s2">                    ) IS NOT NULL</span>
 <span class="s2">                )"""</span>  <span class="c1"># noqa:E501</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"events_stream"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"""AND (</span>
+<span class="s2">                    ds.</span><span class="si">{submission_date}</span><span class="s2"> != e.enrollment_date</span>
+<span class="s2">                    OR JSON_VALUE(</span>
+<span class="s2">                        ds.experiments, '$."</span><span class="si">{experiment_slug}</span><span class="s2">".branch'</span>
+<span class="s2">                    ) IS NOT NULL</span>
+<span class="s2">                )"""</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span>
@@ -536,7 +562,7 @@
                 <span class="p">),</span>
             <span class="p">]</span>
 
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"events_stream"</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"nimbus_events"</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[</span>
                 <span class="n">Metric</span><span class="p">(</span>
                     <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"_has_contradictory_branch"</span><span class="p">,</span>
@@ -557,6 +583,28 @@
 <span class="s2">                JSON_VALUE(ds.event_extra, '$.experiment') = '</span><span class="si">{</span><span class="n">experiment_slug</span><span class="si">}</span><span class="s2">',</span>
 <span class="s2">                JSON_VALUE(ds.event_extra, '$.branch'),</span>
 <span class="s2">                NULL</span>
+<span class="s2">            ) IS NULL"""</span>
+                    <span class="p">),</span>
+                <span class="p">),</span>
+            <span class="p">]</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">experiments_column_type</span> <span class="o">==</span> <span class="s2">"events_stream"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="n">Metric</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"_has_contradictory_branch"</span><span class="p">,</span>
+                    <span class="n">data_source</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
+                    <span class="n">select_expr</span><span class="o">=</span><span class="n">agg_any</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"""JSON_VALUE(</span>
+<span class="s2">                ds.experiments, '$."</span><span class="si">{</span><span class="n">experiment_slug</span><span class="si">}</span><span class="s2">".branch'</span>
+<span class="s2">            ) != e.branch"""</span>
+                    <span class="p">),</span>
+                <span class="p">),</span>
+                <span class="n">Metric</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"_has_non_enrolled_data"</span><span class="p">,</span>
+                    <span class="n">data_source</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
+                    <span class="n">select_expr</span><span class="o">=</span><span class="n">agg_any</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"""JSON_VALUE(</span>
+<span class="s2">                ds.experiments, '$."</span><span class="si">{</span><span class="n">experiment_slug</span><span class="si">}</span><span class="s2">".branch'</span>
 <span class="s2">            ) IS NULL"""</span>
                     <span class="p">),</span>
                 <span class="p">),</span>
