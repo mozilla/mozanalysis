@@ -225,7 +225,7 @@ more-itertools==11.2.1
     # via
     #   jaraco-classes
     #   jaraco-functools
-mozilla-metric-config-parser==2026.10.1
+mozilla-metric-config-parser==2026.12.1
     # via
     #   -c requirements.txt
     #   mozanalysis
