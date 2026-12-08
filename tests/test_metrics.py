@@ -6,7 +6,10 @@ from metric_config_parser import AnalysisUnit
 from mozilla_nimbus_schemas import AnalysisBasis
 
 from mozanalysis.experiment import TimeLimits
+from mozanalysis.exposure import ExposureSignal
 from mozanalysis.metrics import DataSource, Metric
+from mozanalysis.segments import SegmentDataSource
+from mozanalysis.types import MissingGleanClientIdColumn
 
 
 @pytest.mark.parametrize(
@@ -131,6 +134,58 @@ def test_datasource_build_query_glean_ids(use_glean_ids, expected_id):
     )
 
     assert query == expected_query
+
+
+@pytest.mark.parametrize("data_source_class", [DataSource, SegmentDataSource])
+def test_build_query_glean_ids_requires_glean_client_id_column(data_source_class):
+    ds = data_source_class(
+        name="foo",
+        from_expr="my_table.name",
+        client_id_column="client_id",
+    )
+    tl = TimeLimits.for_single_analysis_window(
+        first_enrollment_date="2019-01-01",
+        last_date_full_data="2019-01-14",
+        analysis_start_days=0,
+        analysis_length_dates=14,
+    )
+
+    with pytest.raises(MissingGleanClientIdColumn, match="foo"):
+        ds.build_query(
+            [], tl, "", None, analysis_unit=AnalysisUnit.CLIENT, use_glean_ids=True
+        )
+
+    # profile groups don't depend on glean_client_id_column
+    ds.build_query(
+        [], tl, "", None, analysis_unit=AnalysisUnit.PROFILE_GROUP, use_glean_ids=True
+    )
+    # legacy IDs still fall back to client_id_column
+    assert "ds.client_id = e.analysis_id" in ds.build_query(
+        [], tl, "", None, analysis_unit=AnalysisUnit.CLIENT, use_glean_ids=False
+    )
+
+
+def test_exposure_signal_build_query_glean_ids_requires_glean_client_id_column():
+    signal = ExposureSignal(
+        name="exposures",
+        data_source=DataSource(
+            name="foo", from_expr="my_table.name", client_id_column="client_id"
+        ),
+        select_expr="TRUE",
+        friendly_name="Exposure",
+        description="Exposure",
+    )
+    tl = TimeLimits.for_single_analysis_window(
+        first_enrollment_date="2019-01-01",
+        last_date_full_data="2019-01-14",
+        analysis_start_days=0,
+        analysis_length_dates=14,
+    )
+
+    with pytest.raises(MissingGleanClientIdColumn, match="foo"):
+        signal.build_query(tl, AnalysisUnit.CLIENT, use_glean_ids=True)
+
+    signal.build_query(tl, AnalysisUnit.PROFILE_GROUP, use_glean_ids=True)
 
 
 def test_datasource_build_query_union_metric_rows():

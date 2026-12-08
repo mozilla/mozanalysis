@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, assert_never
 from metric_config_parser import AnalysisUnit
 from mozilla_nimbus_schemas import AnalysisBasis
 
-from mozanalysis.types import IncompatibleAnalysisUnit
+from mozanalysis.types import IncompatibleAnalysisUnit, MissingGleanClientIdColumn
 
 if TYPE_CHECKING:
     from metric_config_parser.data_source import DataSource as ParserDataSource
@@ -243,6 +243,13 @@ class DataSource:
         """
         if analysis_unit == AnalysisUnit.CLIENT:
             if use_glean_ids:
+                if not self.glean_client_id_column:
+                    # client_id_column may be a legacy ID, which would silently
+                    # match no Glean enrollments
+                    raise MissingGleanClientIdColumn(
+                        f"use_glean_ids set but glean_client_id_column not set for "
+                        f"{self.name}."
+                    )
                 ds_id = self.glean_client_id_column
             elif use_glean_ids is not None:
                 ds_id = self.legacy_client_id_column

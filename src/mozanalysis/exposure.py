@@ -9,6 +9,7 @@ import attr
 from metric_config_parser import AnalysisUnit
 
 from mozanalysis.metrics import DataSource
+from mozanalysis.types import MissingGleanClientIdColumn
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,13 @@ class ExposureSignal:
         """
         if analysis_unit == AnalysisUnit.CLIENT:
             if use_glean_ids:
+                if not self.data_source.glean_client_id_column:
+                    # client_id_column may be a legacy ID, which would silently
+                    # match no Glean enrollments
+                    raise MissingGleanClientIdColumn(
+                        f"use_glean_ids set but glean_client_id_column not set for "
+                        f"{self.data_source.name}."
+                    )
                 ds_id = self.data_source.glean_client_id_column
             elif use_glean_ids is not None:
                 ds_id = self.data_source.legacy_client_id_column
