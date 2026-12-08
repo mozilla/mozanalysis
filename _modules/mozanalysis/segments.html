@@ -82,7 +82,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">attr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metric_config_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisUnit</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">mozanalysis.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncompatibleAnalysisUnit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mozanalysis.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncompatibleAnalysisUnit</span><span class="p">,</span> <span class="n">MissingGleanClientIdColumn</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -190,6 +190,13 @@
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">analysis_unit</span> <span class="o">==</span> <span class="n">AnalysisUnit</span><span class="o">.</span><span class="n">CLIENT</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">use_glean_ids</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">glean_client_id_column</span><span class="p">:</span>
+                    <span class="c1"># client_id_column may be a legacy ID, which would silently</span>
+                    <span class="c1"># match no Glean enrollments</span>
+                    <span class="k">raise</span> <span class="n">MissingGleanClientIdColumn</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"use_glean_ids set but glean_client_id_column not set for "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span>
+                    <span class="p">)</span>
                 <span class="n">ds_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">glean_client_id_column</span>
             <span class="k">elif</span> <span class="n">use_glean_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">ds_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">legacy_client_id_column</span>
