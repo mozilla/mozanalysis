@@ -70,7 +70,7 @@ cycler==0.12.1
     #   matplotlib
 distlib==0.4.3
     # via virtualenv
-docutils==0.23
+docutils==0.23.1
     # via readme-renderer
 faker==40.43.0
     # via
